@@ -1,0 +1,14 @@
+# Разработка с автопересборкой: docker compose -f docker-compose.yaml -f docker-compose.dev.yaml up --build
+# Исходники монтируются в контейнер; Air пересобирает бинарник при сохранении .go файлов.
+
+services:
+  app:
+    build:
+      context: .
+      dockerfile: Dockerfile.dev
+    # Air ожидает TTY; без этого в Docker watcher/перезапуск ведут себя нестабильно
+    tty: true
+    stdin_open: true
+    volumes:
+      - .:/src
+    command: ["air", "-c", ".air.toml"]

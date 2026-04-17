@@ -1,0 +1,7 @@
+/bin/
+*.exe
+.env
+coverage.out
+vendor/
+tmp/
+build-errors.log

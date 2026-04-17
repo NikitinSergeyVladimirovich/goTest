@@ -1,0 +1,7 @@
+FROM golang:1.22-alpine
+RUN apk add --no-cache git
+RUN go install github.com/air-verse/air@v1.52.3
+ENV PATH="/go/bin:${PATH}"
+WORKDIR /src
+COPY go.mod go.sum ./
+RUN go mod download
